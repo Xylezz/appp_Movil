@@ -48,7 +48,8 @@ class MyApp extends StatelessWidget {
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: Colors.white,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
           ),
@@ -177,7 +178,8 @@ class _RegisterPageState extends State<RegisterPage> {
               decoration: const InputDecoration(labelText: "Contraseña"),
             ),
             const SizedBox(height: 24),
-            ElevatedButton(onPressed: _register, child: const Text("Registrar")),
+            ElevatedButton(
+                onPressed: _register, child: const Text("Registrar")),
           ],
         ),
       ),
@@ -212,7 +214,8 @@ class _DashboardPageState extends State<DashboardPage> {
         selectedItemColor: primaryColor,
         onTap: (index) => setState(() => _currentIndex = index),
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.check_circle), label: "Tareas"),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.check_circle), label: "Tareas"),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: "Perfil"),
         ],
       ),
@@ -253,7 +256,9 @@ class _ProfilePageState extends State<ProfilePage> {
             child: CircleAvatar(
               radius: 60,
               backgroundImage: _image != null ? FileImage(_image!) : null,
-              child: _image == null ? const Icon(Icons.camera_alt, size: 40) : null,
+              child: _image == null
+                  ? const Icon(Icons.camera_alt, size: 40)
+                  : null,
             ),
           ),
         ),
@@ -269,8 +274,8 @@ class _ProfilePageState extends State<ProfilePage> {
         ),
         const SizedBox(height: 24),
         ElevatedButton(
-          onPressed: () => ScaffoldMessenger.of(context)
-              .showSnackBar(const SnackBar(content: Text("Perfil actualizado"))),
+          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text("Perfil actualizado"))),
           child: const Text("Guardar cambios"),
         )
       ],
@@ -301,7 +306,8 @@ class _TasksPageState extends State<TasksPage> {
     final prefs = await SharedPreferences.getInstance();
     final data = prefs.getString('tasks_${widget.username}');
     if (data != null) {
-      setState(() => _tasks = List<Map<String, dynamic>>.from(jsonDecode(data)));
+      setState(
+          () => _tasks = List<Map<String, dynamic>>.from(jsonDecode(data)));
     }
   }
 
@@ -375,7 +381,8 @@ class _TasksPageState extends State<TasksPage> {
                     ),
                   ),
                   trailing: IconButton(
-                    icon: const Icon(Icons.delete, color: Colors.redAccent),
+                    icon: const Icon(Icons.delete,
+                        color: Color.fromARGB(255, 231, 42, 42)),
                     onPressed: () => _deleteTask(index),
                   ),
                 ),
